@@ -3,7 +3,7 @@ from phonepay import *
 from cash import *
 
 def payment(obj):
-    obj.pay()
+    obj.pay(1)
 
 choice=int(input("1.Gpay\n2.Phonepay\n3.Cash\n"))
 
