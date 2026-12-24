@@ -1,0 +1,20 @@
+import csv
+# with open('democsv.csv','a',newline="") as f:
+#     write=csv.writer(f)
+#     write.writerow(["ID","Name","Salary"])
+#     write.writerows([[1,"aryan",12000],[2,"raj",13000]])
+
+with open("democsv.csv","r") as f:
+    data=csv.DictReader(f)
+    
+
+    for i in data:
+        if i["ID"]=="1":
+           # print(i.get("ID"),i["Name"],i["Salary"])
+           i["Name"]="karan"
+           print(i.get("ID"),i["Name"],i["Salary"])
+           
+
+
+    
+with open('democsv.csv','w') as f:
