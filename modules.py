@@ -78,6 +78,18 @@ today=d.datetime.now()  #current time stamp
 
 #another way:
 
-mfg=d.date(2026,12,1)
-expiry=mfg+d.timedelta(days=36)
-print(expiry.strftime("%d %b %y"))
+# mfg=d.date(2026,12,1)
+# expiry=mfg+d.timedelta(days=36)
+# print(expiry.strftime("%d %b %y"))
+
+
+#iter and now
+
+x=[10,20,30]
+for i in x:
+    print(i)
+
+
+nos=iter(x)
+print(nos)
+print
