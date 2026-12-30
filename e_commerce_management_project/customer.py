@@ -1,5 +1,7 @@
-
+from product import Product
 from database import get_connection
+from cart import Cart
+from orders import Order
 
 
 class Customer:
@@ -140,41 +142,56 @@ class Customer:
 
 
 
-
-
-
 #CUSTOMER MENU
 
 
 
+   
     def customer_menu(self):
+
+        cart = Cart()
+        product = Product()
+        order = Order()
 
         while True:
 
             print("\n========== CUSTOMER MENU ==========")
             print("1. View Products")
-            print("2. Add Product to Cart")
-            print("3. View Cart")
-            print("4. Place Order")
-            print("5. Logout")
+            print("2. Search Products")
+            print("3. Add Product to Cart")
+            print("4. View Cart")
+            print("5. Remove Product from Cart")
+            print("6. Place Order")
+            print("7. View Order History")
+            print("8. Logout")
 
             choice = input("\nEnter your choice: ")
 
             if choice == "1":
-                self.view_products()
+                product.view_products()
 
             elif choice == "2":
-                print("Add to Cart functionality will be added.")
+                product.search_products()
 
             elif choice == "3":
-                print("View Cart functionality will be added.")
+                cart.add_to_cart()
 
             elif choice == "4":
-                print("Place Order functionality will be added.")
+                cart.view_cart()
 
             elif choice == "5":
+                cart.remove_from_cart()
+
+            elif choice == "6":
+                order.place_order(self.customer_id, cart)
+
+            elif choice == "7":
+                order.view_order_history(self.customer_id)
+
+            elif choice == "8":
+                cart.items.clear()
                 print("\nLogged out successfully!")
                 break
 
             else:
-                print("\nInvalid choice! Please enter a number between 1 and 5.")
+                print("\nInvalid choice! Please enter 1 to 8.")
