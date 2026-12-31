@@ -381,3 +381,49 @@ class Admin:
                 cursor.close()
 
             connection.close()
+
+
+
+    # LOW STOCK ALERT
+
+    def low_stock_alert(self):
+
+        connection = get_connection()
+
+        if connection is None:
+            print("Database connection failed!")
+            return
+
+        cursor = connection.cursor()
+
+        try:
+            query = """
+            SELECT product_id, product_name, stock
+            FROM products
+            WHERE stock < 5
+            """
+
+            cursor.execute(query)
+            products = cursor.fetchall()
+
+            print("\n========== LOW STOCK ALERT ==========")
+
+            if len(products) == 0:
+                print("All products have sufficient stock.")
+
+            else:
+                for product in products:
+
+                    if product[2] == 0:
+                        print("OUT OF STOCK:", product[1])
+
+                    else:
+                        print("LOW STOCK:", product[1],
+                              "| Available:", product[2])
+
+        except Exception as error:
+            print("Error:", error)
+
+        finally:
+            cursor.close()
+            connection.close()
